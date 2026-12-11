@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EON — Códice de Física Planetaria (Fase 0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #e2e8f0;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Animación sutil para las lunas y estrellas */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    /* Efecto trémulo de la Línea de Escarcha */
+    @keyframes shimmerLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    .frost-line {
+      animation: shimmerLine 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Barra Superior -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-cyan-400 to-indigo-600 p-[1px]">
+          <div class="w-full h-full bg-slate-950 rounded-xl flex items-center justify-center text-lg">
+            🌄
+          </div>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+            EON: El Mundo de los Mil Horizontes
+          </h1>
+          <p class="text-xs text-slate-400">
+            Códice Interactivo — Fase 0: Naturaleza y Física del Planeta
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-mono-code">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+          0.1 – 0.3 Cerrados
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          0.4 En curso
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Columna Izquierda: Selector de Pilares + Simulador Visual -->
+    <section class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- Pestañas de los 4 Puntos -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="pillar-tabs">
+        <button data-pillar="0" class="pillar-btn text-left p-3 rounded-xl border transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-mono-code text-cyan-400">0.1</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-white leading-tight">Súper-Tierra 1.45 G</div>
+        </button>
+
+        <button data-pillar="1" class="pillar-btn text-left p-3 rounded-xl border transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-mono-code text-cyan-400">0.2</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-white leading-tight">Geoide Torsional</div>
+        </button>
+
+        <button data-pillar="2" class="pillar-btn text-left p-3 rounded-xl border transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-mono-code text-cyan-400">0.3</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-white leading-tight">Refracción Óptica</div>
+        </button>
+
+        <button data-pillar="3" class="pillar-btn text-left p-3 rounded-xl border transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-mono-code text-amber-400">0.4</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Activo</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-white leading-tight">Sistema Celeste</div>
+        </button>
+      </div>
+
+      <!-- Visor Atmosférico y Celeste Interactivo -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-slate-950/50">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Simulador de Horizonte y Estratos
+            </span>
+          </div>
+          <span id="sim-badge" class="text-xs font-mono-code text-cyan-300">
+            Altitud: 450 m · Estrato Medio
+          </span>
+        </div>
+
+        <!-- Escena SVG Reactiva -->
+        <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden">
+          <svg id="eon-scene" viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop id="skyStop1" offset="0%" stop-color="#1e1b4b" />
+                <stop id="skyStop2" offset="50%" stop-color="#0f172a" />
+                <stop id="skyStop3" offset="100%" stop-color="#7c2d12" />
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0e7490" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#082f49" />
+              </linearGradient>
+              <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Cielo Base -->
+            <rect width="800" height="450" fill="url(#skyGrad)" />
+
+            <!-- Bandas de Refracción Atmosférica -->
+            <g id="refraction-bands" opacity="0.55">
+              <path d="M0,120 Q400,95 800,125 L800,145 Q400,115 0,140 Z" fill="#38bdf8" opacity="0.25" />
+              <path d="M0,155 Q400,130 800,160 L800,175 Q400,145 0,170 Z" fill="#f59e0b" opacity="0.22" />
+              <path d="M0,185 Q400,165 800,190 L800,202 Q400,178 0,198 Z" fill="#a855f7" opacity="0.22" />
+            </g>
+
+            <!-- Espejo de Estrato (Reflejo Invertido en el Cielo) -->
+            <g id="strata-mirror" opacity="0.7">
+              <polygon points="80,85 170,135 260,95 330,130 410,85" fill="#94a3b8" opacity="0.25" />
+              <line x1="60" y1="85" x2="430" y2="85" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6" />
+              <text x="72" y="75" fill="#a5f3fc" font-size="11" font-family="monospace" opacity="0.85">
+                ESPEJO DE ESTRATO (Reflejo invertido)
+              </text>
+            </g>
+
+            <!-- Sol Binario -->
+            <g id="binary-suns" filter="url(#glowSoft)">
+              <!-- Estrella Cálida -->
+              <circle id="sun-warm" cx="220" cy="210" r="32" fill="#fb923c" />
+              <circle id="sun-warm-core" cx="220" cy="210" r="20" fill="#fef08a" />
+              <!-- Estrella Fría -->
+              <circle id="sun-cool" cx="560" cy="130" r="22" fill="#38bdf8" />
+              <circle id="sun-cool-core" cx="560" cy="130" r="12" fill="#e0f2fe" />
+            </g>
+
+            <!-- Tres Lunas Cristalinas -->
+            <g id="crystal-moons" class="float-slow">
+              <!-- Luna 1 -->
+              <polygon points="440,65 456,82 440,99 424,82" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5" />
+              <!-- Luna 2 -->
+              <polygon points="495,105 507,118 495,131 483,118" fill="#fae8ff" stroke="#e879f9" stroke-width="1.5" />
+              <!-- Luna 3 -->
+              <polygon points="390,115 399,125 390,135 381,125" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="1.5" />
+            </g>
+
+            <!-- Falsos Horizontes (Geoide Torsional) -->
+            <g id="false-horizons">
+              <path id="horizon-curve" d="M0,265 Q400,245 800,265 L800,450 L0,450 Z" fill="url(#seaGrad)" />
+              <path id="false-horizon-line" d="M0,252 Q400,275 800,248" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75" />
+            </g>
+
+            <!-- Línea de Escarcha (Frontera de Densidad 300 m) -->
+            <g id="frost-boundary" class="frost-line">
+              <line x1="0" y1="305" x2="800" y2="305" stroke="#67e8f9" stroke-width="2" />
+              <rect x="0" y="302" width="800" height="6" fill="#22d3ee" opacity="0.18" />
+              <text x="545" y="297" fill="#67e8f9" font-size="11" font-family="monospace">
+                LÍNEA DE ESCARCHA (300 m)
+              </text>
+            </g>
+
+            <!-- Relieve Ancho de Súper-Tierra (1.45 G) -->
+            <g id="terrain">
+              <!-- Meseta escalonada ancha derecha (estilo Khar-Drak) -->
+              <polygon points="510,450 545,355 620,355 645,310 735,310 760,275 800,275 800,450" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+              <!-- Promontorio costero izquierdo -->
+              <polygon points="0,450 0,315 130,315 195,365 260,365 310,450" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+              <!-- Silueta de árbol/hongo gigante de base ancha -->
+              <path d="M55,315 C55,275 65,250 75,235 C40,235 25,220 78,205 C130,220 115,235 82,235 C92,250 102,275 102,315 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Controles Interactivos del Simulador -->
+        <div class="p-4 bg-slate-900/90 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <label for="altitude-slider" class="font-medium text-slate-300">Altitud del Observador</label>
+              <span id="altitude-val" class="font-mono-code text-cyan-400">450 m</span>
+            </div>
+            <input id="altitude-slider" type="range" min="50" max="2200" value="450" class="w-full accent-cyan-400 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <label for="binary-slider" class="font-medium text-slate-300">Separación Sol Binario</label>
+              <span id="binary-val" class="font-mono-code text-amber-400">Doble Crepúsculo</span>
+            </div>
+            <input id="binary-slider" type="range" min="0" max="100" value="80" class="w-full accent-amber-400 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <label for="torsion-slider" class="font-medium text-slate-300">Curvatura Geoide Local</label>
+              <span id="torsion-val" class="font-mono-code text-purple-400">Cóncava</span>
+            </div>
+            <input id="torsion-slider" type="range" min="-50" max="50" value="25" class="w-full accent-purple-400 cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Detalle Único Destacado -->
+      <div class="rounded-2xl border border-cyan-500/25 bg-gradient-to-r from-cyan-950/30 via-slate-900 to-slate-900 p-4 sm:p-5">
+        <div class="flex items-start gap-3">
+          <div class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-mono-code shrink-0 mt-0.5">
+            DETALLE ÚNICO
+          </div>
+          <div>
+            <h3 id="unique-title" class="text-sm sm:text-base font-bold text-white mb-1">
+              Los Días de Doble Crepúsculo (Convergencia Binaria)
+            </h3>
+            <p id="unique-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              En la fase de máxima separación angular del sol binario, una estrella se oculta tras un horizonte refractado mientras la otra sigue visible en altura, partiendo el cielo en dos tonos opuestos y proyectando sombras cruzadas sobre el paisaje.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Ficha Detallada del Pilar Seleccionado -->
+    <aside class="lg:col-span-5 flex flex-col gap-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="detail-code" class="text-xs font-mono-code px-2.5 py-1 rounded-md bg-slate-800 text-cyan-300">
+              PUNTO 0.4 · FASE 0
+            </span>
+            <span id="detail-status" class="text-xs font-medium text-amber-300">
+              ● Abierto (Esperando cierre)
+            </span>
+          </div>
+
+          <h2 id="detail-title" class="text-xl font-bold text-white mb-2">
+            Sistema Celeste: Tres Lunas Cristalinas y Sol Binario
+          </h2>
+          <p id="detail-lead" class="text-sm text-slate-300 mb-5 leading-relaxed">
+            La arquitectura astronómica de Eon combina dos estrellas en órbita mutua con tres satélites facetados que gobiernan mareas, eclipses y calendarios.
+          </p>
+
+          <!-- Lista de Subpuntos -->
+          <div id="detail-points" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Notas Rápidas del Creador (Persistente en memoria de sesión) -->
+        <div class="mt-6 pt-5 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <label for="creator-notes" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Bitácora de Ideas (Notas rápidas)
+            </label>
+            <span id="save-indicator" class="text-[11px] text-emerald-400 opacity-0 transition-opacity">
+              Guardado
+            </span>
+          </div>
+          <textarea
+            id="creator-notes"
+            rows="3"
+            placeholder="Anota aquí nombres de las tres lunas, ideas para el cierre del 0.4 o detalles para la Fase 1..."
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 resize-none"
+          ></textarea>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    // Datos estructurados de la Fase 0
+    const phaseZeroData = [
+      {
+        code: "PUNTO 0.1 · FASE 0",
+        status: "✓ Cerrado",
+        statusClass: "text-emerald-300",
+        title: "Estructura Anómala y Gravedad (~1.45 G)",
+        lead: "Eon es una súper-tierra masiva con atmósfera dividida en tres estratos densos que condicionan la biología, el relieve y la arquitectura.",
+        points: [
+          {
+            heading: "1. Gravedad y Relieve (~1.45 G)",
+            body: "El mayor peso comprime el aire cerca del suelo y favorece mesetas escalonadas anchas y organismos colosales de base amplia frente a picos afilados."
+          },
+          {
+            heading: "2. Vida y Arquitectura",
+            body: "Las caídas son letales sin adaptaciones (huesos huecos y membranas en Vélidos; placas minerales densas en Litóforos). Predominan bases piramidales y materiales como acero-canto."
+          },
+          {
+            heading: "3. Tres Estratos Atmosféricos",
+            body: "Estrato Abisal (0–300 m, denso y húmedo), Estrato Medio (300–1,800 m, lente térmico) y Estrato Alto (+1,800 m, aire fino y vientos supersónicos)."
+          }
+        ],
+        uniqueTitle: "La Línea de Escarcha (Frontera de Densidad)",
+        uniqueDesc: "Hacia los 300 metros de altitud existe una frontera visible como una película trémula en el aire; al cruzarla, cambia la presión en los oídos, viran los colores y el horizonte se desdobla.",
+        preset: { alt: 300, binary: 45, torsion: 0 }
+      },
+      {
+        code: "PUNTO 0.2 · FASE 0",
+        status: "✓ Cerrado",
+        statusClass: "text-emerald-300",
+        title: "Curvatura Irregular (Geoide Torsional)",
+        lead: "Un núcleo asimétrico con concentraciones desiguales de metales pesados y ferrita deforma el campo gravitatorio y la curvatura local.",
+        points: [
+          {
+            heading: "1. Física del Geoide Torsional",
+            body: "Alterna zonas de curvatura cerrada (donde los barcos se ocultan rápido) con cuencas planas o cóncavas donde la línea visual se extiende."
+          },
+          {
+            heading: "2. Pesadilla Cartográfica",
+            body: "Las cuadrículas planas distorsionan tiempos y distancias reales, otorgando poder estratégico a los cartógrafos que dominan las anomalías."
+          },
+          {
+            heading: "3. Percepción Visual",
+            body: "En llanuras cóncavas despejadas el entorno produce la ilusión óptica de hallarse dentro de una gran cuenca o cúpula natural."
+          }
+        ],
+        uniqueTitle: "Los Puntos de Quiebre (Falsos Horizontes)",
+        uniqueDesc: "En franjas donde cambia bruscamente la curvatura local aparecen líneas de horizonte aparentes que no coinciden con el borde real del terreno o del mar, engañando a vigías inexpertos.",
+        preset: { alt: 180, binary: 35, torsion: -40 }
+      },
+      {
+        code: "PUNTO 0.3 · FASE 0",
+        status: "✓ Cerrado",
+        statusClass: "text-emerald-300",
+        title: "Efecto de Refracción Atmosférica",
+        lead: "La luz del sol binario y las lunas atraviesa capas de distinta densidad, doblándose en múltiples líneas de horizonte y bandas cromáticas.",
+        points: [
+          {
+            heading: "1. Horizontes Aparentes",
+            body: "Por encima o debajo del horizonte real surgen bandas refractadas donde costas o siluetas lejanas aparecen duplicadas o estiradas."
+          },
+          {
+            heading: "2. Distorsión por Latitud",
+            body: "Vesperia ve bandas arcoíris; Khar-Drak en altura ve cielos limpios con estrellas fijas; Oakhaven sufre mirajes bajos y reflejos sobre el agua."
+          },
+          {
+            heading: "3. Base de las Cosmologías",
+            body: "Cada civilización interpreta el origen del cosmos a partir de la óptica celeste que observa desde su propia latitud."
+          }
+        ],
+        uniqueTitle: "Los Espejos de Estrato (Bandas de Inversión)",
+        uniqueDesc: "Al amanecer o atardecer del sol binario, la luz rebota entre capas atmosféricas mostrando en el cielo el reflejo invertido de costas o tormentas a decenas de kilómetros.",
+        preset: { alt: 850, binary: 65, torsion: 15 }
+      },
+      {
+        code: "PUNTO 0.4 · FASE 0",
+        status: "● Abierto (En curso)",
+        statusClass: "text-amber-300",
+        title: "Sistema Celeste: Tres Lunas Cristalinas y Sol Binario",
+        lead: "Dos estrellas en órbita mutua y tres satélites facetados regulan la luz, las mareas asimétricas y los calendarios de Eon.",
+        points: [
+          {
+            heading: "1. El Sol Binario",
+            body: "Al girar ambas estrellas entre sí, cambian la temperatura, intensidad y ángulo de luz durante el día, proyectando sombras dobles o desplazadas."
+          },
+          {
+            heading: "2. Tres Lunas Cristalinas",
+            body: "Satélites de superficie facetada que refractan destellos cromáticos, provocan mareas complejas y generan eclipses triples."
+          },
+          {
+            heading: "3. Navegación y Calendarios",
+            body: "Astrónomos y navegantes miden el tiempo y las ventanas seguras de viaje según la separación estelar y las fases lunares."
+          }
+        ],
+        uniqueTitle: "Los Días de Doble Crepúsculo (Convergencia Binaria)",
+        uniqueDesc: "En la fase de máxima separación angular del sol binario, una estrella se oculta tras un horizonte refractado mientras la otra sigue visible en altura, partiendo el cielo en dos mitades cromáticas opuestas.",
+        preset: { alt: 450, binary: 90, torsion: 25 }
+      }
+    ];
+
+    let activeIndex = 3; // Iniciar en el punto actual (0.4)
+
+    // Referencias DOM
+    const tabButtons = document.querySelectorAll(".pillar-btn");
+    const altSlider = document.getElementById("altitude-slider");
+    const binSlider = document.getElementById("binary-slider");
+    const torSlider = document.getElementById("torsion-slider");
+
+    function renderPillar(index) {
+      activeIndex = index;
+      const item = phaseZeroData[index];
+
+      // Actualizar estilos de pestañas
+      tabButtons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "pillar-btn text-left p-3 rounded-xl border border-cyan-400/60 bg-cyan-950/30 shadow-lg shadow-cyan-950/30 transition-all cursor-pointer";
+        } else {
+          btn.className = "pillar-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition-all cursor-pointer";
+        }
+      });
+
+      // Actualizar ficha derecha
+      document.getElementById("detail-code").textContent = item.code;
+      const statusEl = document.getElementById("detail-status");
+      statusEl.textContent = item.status;
+      statusEl.className = `text-xs font-medium ${item.statusClass}`;
+
+      document.getElementById("detail-title").textContent = item.title;
+      document.getElementById("detail-lead").textContent = item.lead;
+
+      const pointsContainer = document.getElementById("detail-points");
+      pointsContainer.innerHTML = item.points.map(p => `
+        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/90">
+          <h4 class="text-xs sm:text-sm font-semibold text-cyan-200 mb-1">${p.heading}</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">${p.body}</p>
+        </div>
+      `).join("");
+
+      // Detalle único
+      document.getElementById("unique-title").textContent = item.uniqueTitle;
+      document.getElementById("unique-desc").textContent = item.uniqueDesc;
+
+      // Aplicar preset al simulador
+      altSlider.value = item.preset.alt;
+      binSlider.value = item.preset.binary;
+      torSlider.value = item.preset.torsion;
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const alt = Number(altSlider.value);
+      const bin = Number(binSlider.value);
+      const tor = Number(torSlider.value);
+
+      // Etiquetas de controles
+      document.getElementById("altitude-val").textContent = `${alt} m`;
+
+      let strataName = "Estrato Abisal";
+      if (alt >= 300 && alt < 1800) strataName = "Estrato Medio";
+      if (alt >= 1800) strataName = "Estrato Alto";
+      document.getElementById("sim-badge").textContent = `Altitud: ${alt} m · ${strataName}`;
+
+      document.getElementById("binary-val").textContent =
+        bin > 70 ? "Doble Crepúsculo" : bin > 30 ? "Órbita Media" : "Alineación";
+
+      document.getElementById("torsion-val").textContent =
+        tor > 10 ? "Cóncava" : tor < -10 ? "Cerrada" : "Neutra";
+
+      // 1. Efecto de Altitud: visibilidad de la Línea de Escarcha y Espejo de Estrato
+      const frostY = 305 + (alt - 450) * 0.08;
+      const clampedFrostY = Math.max(210, Math.min(390, frostY));
+      const frostGroup = document.getElementById("frost-boundary");
+      frostGroup.setAttribute("transform", `translate(0, ${clampedFrostY - 305})`);
+
+      const mirrorOpacity = alt > 1500 ? 0.15 : alt > 250 ? 0.78 : 0.4;
+      document.getElementById("strata-mirror").setAttribute("opacity", mirrorOpacity.toFixed(2));
+
+      const bandsOpacity = alt > 1700 ? 0.12 : 0.65;
+      document.getElementById("refraction-bands").setAttribute("opacity", bandsOpacity.toFixed(2));
+
+      // 2. Efecto del Sol Binario: separación angular y contraste cromático del cielo
+      const warmX = 360 - bin * 1.7;
+      const warmY = 165 + bin * 0.65;
+      const coolX = 410 + bin * 2.1;
+      const coolY = 155 - bin * 0.35;
+
+      document.getElementById("sun-warm").setAttribute("cx", warmX);
+      document.getElementById("sun-warm").setAttribute("cy", warmY);
+      document.getElementById("sun-warm-core").setAttribute("cx", warmX);
+      document.getElementById("sun-warm-core").setAttribute("cy", warmY);
+
+      document.getElementById("sun-cool").setAttribute("cx", coolX);
+      document.getElementById("sun-cool").setAttribute("cy", coolY);
+      document.getElementById("sun-cool-core").setAttribute("cx", coolX);
+      document.getElementById("sun-cool-core").setAttribute("cy", coolY);
+
+      // Cambio de gradiente del cielo
+      const stop1 = document.getElementById("skyStop1");
+      const stop3 = document.getElementById("skyStop3");
+      if (bin > 65) {
+        stop1.setAttribute("stop-color", "#7c2d12");
+        stop3.setAttribute("stop-color", "#1e1b4b");
+      } else {
+        stop1.setAttribute("stop-color", "#0f172a");
+        stop3.setAttribute("stop-color", "#1e3a8a");
+      }
+
+      // 3. Efecto de Curvatura Torsional: horizonte real vs falso horizonte
+      const curveControlY = 265 + tor * 0.7; // positivo = cóncavo (se hunde en el centro y sube en bordes)
+      const falseControlY = 265 - tor * 0.8;
+      document.getElementById("horizon-curve").setAttribute(
+        "d",
+        `M0,265 Q400,${curveControlY} 800,265 L800,450 L0,450 Z`
+      );
+      document.getElementById("false-horizon-line").setAttribute(
+        "d",
+        `M0,262 Q400,${falseControlY} 800,258`
+      );
+    }
+
+    // Eventos de pestañas y sliders
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderPillar(Number(btn.dataset.pillar));
+      });
+    });
+
+    [altSlider, binSlider, torSlider].forEach((slider) => {
+      slider.addEventListener("input", updateSimulator);
+    });
+
+    // Guardado local de notas rápidas
+    const notesArea = document.getElementById("creator-notes");
+    const saveIndicator = document.getElementById("save-indicator");
+    try {
+      const saved = localStorage.getItem("eon_fase0_notes");
+      if (saved) notesArea.value = saved;
+    } catch (e) {}
+
+    let saveTimeout;
+    notesArea.addEventListener("input", () => {
+      try {
+        localStorage.setItem("eon_fase0_notes", notesArea.value);
+      } catch (e) {}
+      saveIndicator.style.opacity = "1";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        saveIndicator.style.opacity = "0";
+      }, 1200);
+    });
+
+    // Inicializar vista
+    renderPillar(3);
+  </script>
+</body>
+</html>
