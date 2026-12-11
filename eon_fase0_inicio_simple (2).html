@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EON // FASE 0 — INICIO</title>
+  <style>
+    :root {
+      --bg-void: #070b19;
+      --bg-card: #0e1730;
+      --bg-card-hover: #142144;
+      --border-gold: #d4a64a;
+      --border-dim: #243461;
+      --text-main: #eef2ff;
+      --text-muted: #98a9cf;
+      --accent-cyan: #38e8c6;
+      --accent-gold: #f5c35b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(rgba(36, 52, 97, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 52, 97, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 6px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid var(--border-dim);
+      background: linear-gradient(180deg, rgba(20, 33, 68, 0.9), rgba(14, 23, 48, 0.95));
+      text-align: center;
+    }
+
+    .header-tag {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
+      color: var(--accent-gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .modules-stack {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box-card {
+      background: rgba(7, 11, 25, 0.72);
+      border: 1px solid var(--border-dim);
+      border-radius: 5px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .box-card:hover {
+      border-color: var(--border-gold);
+      background: rgba(11, 18, 40, 0.9);
+    }
+
+    .box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      letter-spacing: 1px;
+    }
+
+    .box-title {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      font-weight: bold;
+    }
+
+    .box-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .btn-action {
+      align-self: flex-start;
+      margin-top: 2px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      padding: 9px 15px;
+      border-radius: 4px;
+      border: 1px solid var(--border-gold);
+      background: var(--accent-gold);
+      color: #070b19;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-action:hover {
+      background: #ffd478;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-container">
+    <header class="header">
+      <div class="header-tag">EON // FASE 0: FÍSICA PLANETARIA</div>
+      <h1>PORTAL DE INICIO</h1>
+      <p>Selecciona un módulo de arriba abajo para ver qué incluye cada sección antes de entrar.</p>
+    </header>
+
+    <section class="modules-stack" aria-label="Módulos de Fase 0">
+      <!-- 1. COMIC WEB -->
+      <article class="box-card">
+        <div class="box-top">
+          <span>01 / 04</span>
+          <span>CÓMIC WEB</span>
+        </div>
+        <div class="box-title">Cómic Web Interactivo (9:16)</div>
+        <p class="box-desc">
+          Al dar clic verás el visor vertical 9:16 de la Fase 0 con alternancia entre modo página y modo viñeta, narración con voz de la instructora y mini-simuladores de entrenamiento.
+        </p>
+        <button type="button" class="btn-action" data-target="comic">IR A CÓMIC WEB ►</button>
+      </article>
+
+      <!-- 2. MOTION COMIC -->
+      <article class="box-card">
+        <div class="box-top">
+          <span>02 / 04</span>
+          <span>MOTION COMIC</span>
+        </div>
+        <div class="box-title">Motion Comic (9:16)</div>
+        <p class="box-desc">
+          Al dar clic verás la versión animada vertical 9:16 de la Fase 0 con secuencias en movimiento, transiciones del códice y locuciones sincronizadas.
+        </p>
+        <button type="button" class="btn-action" data-target="motion">IR A MOTION COMIC ►</button>
+      </article>
+
+      <!-- 3. JUEGO -->
+      <article class="box-card">
+        <div class="box-top">
+          <span>03 / 04</span>
+          <span>JUEGO</span>
+        </div>
+        <div class="box-title">Juego: Timón de Sal</div>
+        <p class="box-desc">
+          Al dar clic verás el arcade naval en 9:16 sobre el Mar de Sal Vítrea, donde pilotas el barco por carriles esquivando cristalizaciones y falsos horizontes hasta la meta.
+        </p>
+        <button type="button" class="btn-action" data-target="game">IR A JUEGO ►</button>
+      </article>
+
+      <!-- 4. CODICE -->
+      <article class="box-card">
+        <div class="box-top">
+          <span>04 / 04</span>
+          <span>CÓDICE</span>
+        </div>
+        <div class="box-title">Códice de Física Planetaria</div>
+        <p class="box-desc">
+          Al dar clic verás el archivo de referencia y simulador de la Fase 0 con los cuatro pilares físicos de Eon y los controles interactivos de entorno y atmósfera.
+        </p>
+        <button type="button" class="btn-action" data-target="codex">IR A CÓDICE ►</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Los botones están listos para que los vincules desde Google Sites o asignes URLs en tu entorno.
+    document.querySelectorAll(".btn-action").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const section = btn.getAttribute("data-target");
+        btn.setAttribute("data-selected-module", section);
+      });
+    });
+  </script>
+</body>
+</html>
