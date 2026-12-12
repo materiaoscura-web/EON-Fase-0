@@ -204,14 +204,20 @@
     </section>
   </main>
 
-  <script>
-    // Los botones están listos para que los vincules desde Google Sites o asignes URLs en tu entorno.
+    <script>
+    const baseUrl = "https://materiaoscura-web.github.io/EON-Fase-0/";
+
     document.querySelectorAll(".btn-action").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const section = btn.getAttribute("data-target");
-        btn.setAttribute("data-selected-module", section);
+        const archivo = btn.getAttribute("data-target");
+        if (archivo) {
+          window.open(baseUrl + archivo, "_blank", "noopener");
+        }
       });
     });
   </script>
 </body>
 </html>
+
+
+    
